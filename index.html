@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punto de venta</title>
+<style>
+:root{--bg:#faf8f3;--fg:#1d1d1b;--cd:#fff;--bd:#ddd8cb;--ac:#c2410c;--ao:#fff;--mu:#6b6a63;--ok:#15803d;--er:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#171715;--fg:#f1efe8;--cd:#242421;--bd:#3a3935;--ac:#fb923c;--ao:#1a1a18;--mu:#a5a39a;--ok:#4ade80;--er:#f87171;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.3 system-ui,sans-serif;padding-bottom:90px}
+header{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+header b{flex:1;font-size:19px}
+button,input,select{font:inherit}
+button{border:0;border-radius:10px;padding:12px;background:var(--ac);color:var(--ao);font-weight:600;width:100%;margin-top:8px}
+button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+header button{width:auto;margin:0;padding:9px 12px;font-size:14px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--fg)}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
+#tabs button{width:auto;margin:0;white-space:nowrap;background:var(--cd);color:var(--fg);border:1px solid var(--bd)}
+#tabs button.on{background:var(--ac);color:var(--ao)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+#grid button{position:relative;margin:0;min-height:84px;background:var(--cd);color:var(--fg);border:1px solid var(--bd);display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+#grid b{color:var(--ac)}
+#grid i{position:absolute;top:6px;right:8px;background:var(--ac);color:var(--ao);border-radius:20px;padding:1px 9px;font-style:normal}
+footer{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd);display:flex;gap:8px}
+footer button{margin:0}
+#sh{position:fixed;inset:0;background:#0008;z-index:9;display:flex;align-items:flex-end}
+#sh[hidden]{display:none}
+.box{background:var(--bg);width:100%;max-height:92vh;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0}
+h2{margin:0 0 8px;font-size:19px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.r>span:first-child{flex:1}
+.q button{width:34px;padding:4px;margin:0 6px;display:inline-block}
+.big{font-size:20px;font-weight:700}
+.quick{display:flex;gap:6px}.quick button{margin-top:6px}
+.e{display:grid;grid-template-columns:1fr 70px;gap:6px;margin-bottom:10px}
+.e select{grid-column:1}.e button{grid-column:2;margin:0;padding:8px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0d0d0c;color:#d7f5d0;padding:10px;border-radius:8px;max-height:45vh;overflow:auto}
+</style></head><body>
+<header><b id="biz"></b><button id="pb" class="s">🖨️ Conectar</button><button id="mb" class="s">☰</button></header>
+<nav id="tabs"></nav><main id="grid"></main>
+<footer><button id="cb">Cuenta: $0</button></footer>
+<div id="sh" hidden></div>
+<script>
+const SVC='0000ffe6-0000-1000-8000-00805f9b34fb',WRU='0000ffe1-0000-1000-8000-00805f9b34fb',NTU='0000ffe2-0000-1000-8000-00805f9b34fb';
+const CATS=['Marquesitas','Waffles','Crepas','Hot cakes','Bebidas'];
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const m=x=>'$'+(Math.round(x*100)/100);
+const LG=[];function log(t){LG.push(new Date().toLocaleTimeString()+' '+t);if(LG.length>200)LG.shift()}
+function def(){const a=[[0,'Marquesita queso de bola',35],[0,'Marquesita Nutella',45],[0,'Marquesita cajeta',40],[1,'Waffle Nutella',55],[1,'Waffle fresas con crema',60],[2,'Crepa cajeta',50],[2,'Crepa Nutella con plátano',60],[3,'Hot cakes (orden)',45],[4,'Café americano',25],[4,'Chocolate caliente',30],[4,'Refresco',20],[4,'Agua',15]];
+return{biz:'Mi negocio',foot:'¡Gracias por tu compra!',energy:0,folio:0,n:a.length,items:a.map((x,i)=>({id:'i'+i,c:x[0],n:x[1],p:x[2]})),sales:[]}}
+function load(){try{return JSON.parse(localStorage.getItem('pos1'))||def()}catch(e){return def()}}
+function save(){try{localStorage.setItem('pos1',JSON.stringify(S))}catch(e){}}
+let S=load(),cart={},cat=0,lastL=null;
+const item=id=>S.items.find(i=>i.id===id),tot=()=>Object.keys(cart).reduce((a,id)=>a+cart[id]*item(id).p,0);
+
+/* ---------- Impresora LX-D0x ---------- */
+const crc=b=>{let c=0;for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return c};
+const fr=(cmd,pl=[],n=12)=>{const a=new Uint8Array(Math.max(n,2+pl.length));a[0]=0x5A;a[1]=cmd;a.set(pl,2);return a};
+const P={dev:null,wc:null,q:[],ok:false,st:null,
+async link(d){log('Conectando…');const g=await d.gatt.connect(),s=await g.getPrimaryService(SVC);
+this.wc=await s.getCharacteristic(WRU);const nc=await s.getCharacteristic(NTU);
+nc.addEventListener('characteristicvaluechanged',e=>this.rx(e));await nc.startNotifications();
+const info=await this.req(fr(1),1),mac=info.slice(4,10);
+log('MAC '+[...mac].map(x=>x.toString(16).padStart(2,'0')).join(':'));
+const ch=new Uint8Array(10);crypto.getRandomValues(ch);for(let i=0;i<10;i++)ch[i]=ch[i]%254+1;
+const cs=[...ch].map(c=>crc([c,...mac])),lo=cs.map(c=>c&255),hi=cs.map(c=>c>>8);
+const r=await this.req(fr(0x0A,ch),0x0A);
+if(lo.some((v,i)=>r[2+i]!==v))throw new Error('Falló la verificación con la impresora (handshake)');
+const r2=await this.req(fr(0x0B,hi),0x0B);
+if(r2[2]!==1)throw new Error('La impresora rechazó la verificación');
+this.dev=d;this.ok=true;log('Impresora lista');ui()},
+rx(e){const v=e.target.value,d=new Uint8Array(v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength));
+if(d[0]===0x5A&&d[1]===2&&d.length>=8){this.st={bat:d[2],nopaper:d[3]!==0,hot:d[5]!==0};ui();return}
+this.q.push(d)},
+async tx(d){if(this.wc.properties.writeWithoutResponse)await this.wc.writeValueWithoutResponse(d);else await this.wc.writeValue(d)},
+async wait(cmd,ms){const t=Date.now()+ms;while(Date.now()<t){const i=this.q.findIndex(x=>x[0]===0x5A&&x[1]===cmd);if(i>=0)return this.q.splice(i,1)[0];await sleep(15)}throw new Error('La impresora no respondió (comando '+cmd+')')},
+async req(d,cmd,ms=3000){this.q.length=0;await this.tx(d);return this.wait(cmd,ms)},
+async connect(){if(this.dev){try{await this.link(this.dev);return}catch(e){log('Reconexión falló: '+e.message)}}
+const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SVC]});
+d.addEventListener('gattserverdisconnected',()=>{this.ok=false;log('Impresora desconectada');ui()});
+log('Elegida: '+(d.name||'?'));await this.link(d)},
+async print(data){if(!this.ok)await this.connect();
+if(this.st&&this.st.nopaper)throw new Error('La impresora no tiene papel');
+const full=new Uint8Array(Math.ceil(data.length/96)*96);full.set(data);
+const N=full.length/96,tot=[N>>8,N&255];
+if(S.energy)await this.req(new Uint8Array([0x5A,0x0C,S.energy]),0x0C);
+await this.req(new Uint8Array([0x5A,4,...tot,0,0]),4);
+let idx=0,held=false,done=false;const end=Date.now()+120000;
+while(Date.now()<end&&!done){
+while(this.q.length){const r=this.q.shift();if(r[0]!==0x5A)continue;
+if(r[1]===8)held=true;else if(r[1]===5){idx=(r[2]<<8)|r[3];held=false}else if(r[1]===6)done=true}
+if(done)break;if(held||idx>=N){await sleep(20);continue}
+const p=new Uint8Array(100);p[0]=0x55;p[1]=idx>>8;p[2]=idx&255;p.set(full.subarray(idx*96,idx*96+96),3);
+await this.tx(p);idx++;await sleep(7);
+if(this.st&&this.st.nopaper)throw new Error('Se acabó el papel')}
+if(!done)throw new Error('La impresión no terminó a tiempo');
+await this.req(new Uint8Array([0x5A,4,...tot,1,0]),4)}};
+
+function raster(cv){const W=384,H=cv.height,px=cv.getContext('2d').getImageData(0,0,W,H).data,o=new Uint8Array(48*H);
+for(let y=0;y<H;y++)for(let b=0;b<48;b++){let v=0;for(let k=0;k<8;k++){const i=(y*W+b*8+k)*4;if(px[i]+px[i+1]+px[i+2]<384)v|=0x80>>k}o[y*48+b]=v}return o}
+function ticket(L){const W=384,c=document.createElement('canvas');c.width=W;const x=c.getContext('2d');
+const font=(s,b)=>x.font=(b?'bold ':'')+s+'px sans-serif';
+const wrap=(t,mw,s,b)=>{font(s,b);const o=[];let l='';for(const w of String(t).split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){o.push(l);l=w}else l=n}o.push(l);return o};
+let y=8;const ops=[];
+for(const l of L){if(l[0]==='sp'){y+=l[1];continue}
+if(l[0]==='hr'){ops.push(['hr',y+8]);y+=18;continue}
+const s=l[3]||22,b=l[4];
+if(l[0]==='c'){for(const t of wrap(l[1],W-16,s,b)){ops.push(['c',t,y+s,s,b]);y+=s+8}}
+else{font(s,b);const rw=x.measureText(l[2]).width,ls=wrap(l[1],W-28-rw,s,b);
+ops.push(['r',l[2],y+s,s,b]);ls.forEach((t,i)=>{ops.push(['l',t,y+s+i*(s+8),s,b])});y+=ls.length*(s+8)}}
+c.height=(Math.ceil((y+48)/2))*2;x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#000';x.strokeStyle='#000';x.lineWidth=2;
+for(const o of ops){if(o[0]==='hr'){x.setLineDash([6,4]);x.beginPath();x.moveTo(8,o[1]);x.lineTo(W-8,o[1]);x.stroke();continue}
+font(o[3],o[4]);x.textAlign=o[0]==='c'?'center':o[0]==='r'?'right':'left';x.fillText(o[1],o[0]==='c'?W/2:o[0]==='r'?W-8:8,o[2])}
+return c}
+const fdt=t=>new Date(t).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
+const head=(sub)=>[['c',S.biz,'',30,1],['c',sub,'',22],['sp',4],['hr']];
+function saleLines(s){return[...head(fdt(s.t)+'  #'+s.id),...s.items.map(i=>['lr',i.q+' x '+i.n,m(i.q*i.p)]),['hr'],['lr','TOTAL',m(s.total),28,1],['lr','Recibido',m(s.paid)],['lr','Cambio',m(s.paid-s.total)],['sp',10],['c',S.foot,'',22]]}
+function corteData(){const td=new Date().toDateString(),v=S.sales.filter(s=>new Date(s.t).toDateString()===td),a={};
+v.forEach(s=>s.items.forEach(i=>{a[i.n]=a[i.n]||{q:0,t:0};a[i.n].q+=i.q;a[i.n].t+=i.q*i.p}));return{v,a,tot:v.reduce((x,s)=>x+s.total,0)}}
+function corteLines(){const d=corteData();return[...head('CORTE DEL DÍA '+new Date().toLocaleDateString('es-MX')),...Object.keys(d.a).map(n=>['lr',d.a[n].q+' x '+n,m(d.a[n].t)]),['hr'],['lr','Ventas',String(d.v.length)],['lr','TOTAL',m(d.tot),28,1]]}
+
+/* ---------- Interfaz ---------- */
+const sh=$('#sh');
+function openS(h){sh.innerHTML='<div class="box">'+h+'<button class="s" onclick="closeS()">Cerrar</button></div>';sh.hidden=false}
+function closeS(){sh.hidden=true}
+function ui(){$('#pb').textContent=P.ok?'🖨️ '+(P.st?P.st.bat+'%':'listo')+(P.st&&P.st.nopaper?' ⚠️ sin papel':''):'🖨️ Conectar';$('#pb').style.color=P.ok?'var(--ok)':''}
+function draw(){$('#biz').textContent=S.biz;
+$('#tabs').innerHTML=CATS.map((c,i)=>`<button class="${i==cat?'on':''}" onclick="cat=${i};draw()">${c}</button>`).join('');
+$('#grid').innerHTML=S.items.filter(x=>x.c==cat).map(x=>`<button onclick="add('${x.id}')"><span>${esc(x.n)}</span><b>${m(x.p)}</b>${cart[x.id]?'<i>'+cart[x.id]+'</i>':''}</button>`).join('');
+const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cb').textContent='Cuenta: '+m(tot())+(n?' ('+n+')':'')}
+function add(id){cart[id]=(cart[id]||0)+1;draw()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();openS(cartH())}
+function cartH(){const ids=Object.keys(cart);if(!ids.length)return'<h2>Cuenta</h2><p>Está vacía.</p>';
+return'<h2>Cuenta</h2>'+ids.map(id=>{const it=item(id);return`<div class="r"><span>${esc(it.n)}</span><span class="q"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button></span><b>${m(it.p*cart[id])}</b></div>`}).join('')+
+`<div class="r big"><span>Total</span><b>${m(tot())}</b></div><label>Recibido</label><input id="rec" type="number" inputmode="decimal" oninput="amt()"><div class="quick">${[50,100,200,500].map(v=>`<button class="s" onclick="setRec(${v})">${v}</button>`).join('')}<button class="s" onclick="setRec(${tot()})">Exacto</button></div><div id="chn" class="r big"></div>
+<button onclick="pay(true)">Cobrar e imprimir</button><button class="s" onclick="pay(false)">Cobrar sin imprimir</button><button class="s" onclick="cart={};draw();closeS()">Vaciar cuenta</button>`}
+function setRec(v){$('#rec').value=v;amt()}
+function amt(){const r=+$('#rec').value||0,t=tot();$('#chn').innerHTML=r?`<span>${r>=t?'Cambio':'Falta'}</span><b>${m(Math.abs(r-t))}</b>`:''}
+async function pay(pr){const t=tot();if(!t)return;const r=+$('#rec').value||t;if(r<t){alert('El monto recibido es menor al total');return}
+const s={id:++S.folio,t:Date.now(),items:Object.keys(cart).map(id=>({n:item(id).n,q:cart[id],p:item(id).p})),total:t,paid:r};
+S.sales.push(s);save();cart={};draw();
+const done=`<h2>Venta #${s.id} lista ✅</h2><div class="r big"><span>Cambio</span><b>${m(r-t)}</b></div>`;
+if(pr)await doPrint(saleLines(s),done);else openS(done)}
+async function doPrint(L,done){lastL=[L,done];try{openS('<h2>Imprimiendo…</h2><p>No cierres la página.</p>');await P.print(raster(ticket(L)));openS(done||'<h2>Listo ✅</h2>')}
+catch(e){log('ERROR: '+e.name+' '+e.message);openS('<h2>No se pudo imprimir</h2><p>'+esc(e.message)+'</p><button onclick="doPrint(...lastL)">Reintentar</button>'+(done||''))}}
+function moreH(){return'<h2>Menú</h2><button class="s" onclick="openS(corteH())">Corte del día</button><button class="s" onclick="openS(editH())">Ajustes y precios</button><button class="s" onclick="doPrint([...head(\'PRUEBA DE IMPRESIÓN\'),[\'lr\',\'2 x Marquesita\',\'$90\'],[\'lr\',\'TOTAL\',\'$90\',28,1],[\'sp\',8],[\'c\',\'Todo funciona 👍\']])">Imprimir prueba</button><button class="s" onclick="openS(logH())">Registro (diagnóstico)</button>'}
+function corteH(){const d=corteData();return'<h2>Corte del día</h2>'+Object.keys(d.a).map(n=>`<div class="r"><span>${d.a[n].q} x ${esc(n)}</span><b>${m(d.a[n].t)}</b></div>`).join('')+`<div class="r big"><span>${d.v.length} ventas</span><b>${m(d.tot)}</b></div><button onclick="doPrint(corteLines())">Imprimir corte</button><button class="s" onclick="if(confirm('¿Borrar las ventas de hoy?')){const td=new Date().toDateString();S.sales=S.sales.filter(s=>new Date(s.t).toDateString()!==td);save();openS(corteH())}">Borrar ventas de hoy</button>`}
+function editH(){return'<h2>Ajustes</h2><label>Nombre del negocio</label><input value="'+esc(S.biz)+'" onchange="S.biz=this.value;save();draw()"><label>Leyenda al final del ticket</label><input value="'+esc(S.foot)+'" onchange="S.foot=this.value;save()"><label>Intensidad de impresión</label><select onchange="S.energy=+this.value;save()">'+[0,1,2,3,4,5,6].map(v=>`<option value="${v}" ${S.energy==v?'selected':''}>${v||'Predeterminada'}</option>`).join('')+'</select><h2 style="margin-top:16px">Productos y precios</h2>'+
+S.items.map(i=>`<div class="e"><input value="${esc(i.n)}" onchange="ed('${i.id}','n',this.value)"><input type="number" inputmode="decimal" value="${i.p}" onchange="ed('${i.id}','p',+this.value)"><select onchange="ed('${i.id}','c',+this.value)">${CATS.map((c,k)=>`<option value="${k}" ${i.c==k?'selected':''}>${c}</option>`).join('')}</select><button class="s" onclick="del('${i.id}')">Borrar</button></div>`).join('')+'<button onclick="addI()">+ Agregar producto</button>'}
+function ed(id,k,v){item(id)[k]=v;save();draw()}
+function del(id){S.items=S.items.filter(i=>i.id!==id);delete cart[id];save();draw();openS(editH())}
+function addI(){S.items.push({id:'i'+(++S.n),n:'Nuevo producto',p:0,c:cat});save();draw();openS(editH())}
+function logH(){return'<h2>Registro</h2><pre>'+esc(LG.join('\n')||'(vacío)')+'</pre><button class="s" onclick="navigator.clipboard.writeText(LG.join(\'\\n\')).then(()=>alert(\'Copiado\'))">Copiar registro</button>'}
+$('#cb').onclick=()=>openS(cartH());$('#mb').onclick=()=>openS(moreH());
+$('#pb').onclick=async()=>{if(!navigator.bluetooth){alert('Abre esta página en Chrome de Android');return}try{await P.connect()}catch(e){log('ERROR: '+e.name+' '+e.message);if(e.name!=='NotFoundError')alert('No se pudo conectar: '+e.message)}}
+log('Navegador: '+navigator.userAgent);draw();ui();
+</script></body></html>
