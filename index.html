@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Punto de venta</title>
+<title>Marquesitas Gigantes</title>
 <style>
 :root{--bg:#faf8f3;--fg:#1d1d1b;--cd:#fff;--bd:#ddd8cb;--ac:#c2410c;--ao:#fff;--mu:#6b6a63;--ok:#15803d;--er:#b91c1c}
 @media(prefers-color-scheme:dark){:root{--bg:#171715;--fg:#f1efe8;--cd:#242421;--bd:#3a3935;--ac:#fb923c;--ao:#1a1a18;--mu:#a5a39a;--ok:#4ade80;--er:#f87171;color-scheme:dark}}
@@ -48,10 +48,10 @@ const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const m=x=>'$'+(Math.round(x*100)/100);
 const LG=[];function log(t){LG.push(new Date().toLocaleTimeString()+' '+t);if(LG.length>200)LG.shift()}
-function def(){const a=[[0,'Marquesita queso de bola',35],[0,'Marquesita Nutella',45],[0,'Marquesita cajeta',40],[1,'Waffle Nutella',55],[1,'Waffle fresas con crema',60],[2,'Crepa cajeta',50],[2,'Crepa Nutella con plátano',60],[3,'Hot cakes (orden)',45],[4,'Café americano',25],[4,'Chocolate caliente',30],[4,'Refresco',20],[4,'Agua',15]];
-return{biz:'Mi negocio',foot:'¡Gracias por tu compra!',energy:0,folio:0,n:a.length,items:a.map((x,i)=>({id:'i'+i,c:x[0],n:x[1],p:x[2]})),sales:[]}}
-function load(){try{return JSON.parse(localStorage.getItem('pos1'))||def()}catch(e){return def()}}
-function save(){try{localStorage.setItem('pos1',JSON.stringify(S))}catch(e){}}
+function def(){const a=[[0, "Marquesita Clásica", 65], [0, "Marquesita Quesabrosa", 65], [0, "Marquesita Pandix", 65], [0, "Marquesita Dulcita", 65], [0, "Marquesita Salada", 65], [0, "Marquesita Jaque", 65], [0, "Marquesita Zarzita", 65], [0, "Marquesita Duquesa", 65], [0, "Marquesita Oreosa", 65], [0, "Marquesita Fresita", 65], [0, "Marquesita Hawaiiana", 65], [0, "Marquesita Pepper", 65], [0, "Marquesita Dolfi", 65], [0, "Marquesita Cajetosa", 65], [0, "Marquesita Deliciosa", 65], [0, "Marquesita Manix", 65], [0, "Marquesita Toluqueña", 65], [0, "Marquesita Cubana", 65], [0, "Marquesita Personalizada (3 ing.)", 65], [0, "Ingrediente extra", 10], [1, "Waffle Clásica", 65], [1, "Waffle Quesabrosa", 65], [1, "Waffle Pandix", 65], [1, "Waffle Dulcita", 65], [1, "Waffle Salada", 65], [1, "Waffle Jaque", 65], [1, "Waffle Zarzita", 65], [1, "Waffle Duquesa", 65], [1, "Waffle Oreosa", 65], [1, "Waffle Fresita", 65], [1, "Waffle Hawaiiana", 65], [1, "Waffle Pepper", 65], [1, "Waffle Dolfi", 65], [1, "Waffle Cajetosa", 65], [1, "Waffle Deliciosa", 65], [1, "Waffle Manix", 65], [1, "Waffle Toluqueña", 65], [1, "Waffle Cubana", 65], [1, "Waffle Personalizada (3 ing.)", 65], [1, "Ingrediente extra", 10], [2, "Crepa Clásica", 65], [2, "Crepa Quesabrosa", 65], [2, "Crepa Pandix", 65], [2, "Crepa Dulcita", 65], [2, "Crepa Salada", 65], [2, "Crepa Jaque", 65], [2, "Crepa Zarzita", 65], [2, "Crepa Duquesa", 65], [2, "Crepa Oreosa", 65], [2, "Crepa Fresita", 65], [2, "Crepa Hawaiiana", 65], [2, "Crepa Pepper", 65], [2, "Crepa Dolfi", 65], [2, "Crepa Cajetosa", 65], [2, "Crepa Deliciosa", 65], [2, "Crepa Manix", 65], [2, "Crepa Toluqueña", 65], [2, "Crepa Cubana", 65], [2, "Crepa Personalizada (3 ing.)", 65], [2, "Ingrediente extra", 10], [3, "Hot cakes Clásica", 65], [3, "Hot cakes Quesabrosa", 65], [3, "Hot cakes Pandix", 65], [3, "Hot cakes Dulcita", 65], [3, "Hot cakes Salada", 65], [3, "Hot cakes Jaque", 65], [3, "Hot cakes Zarzita", 65], [3, "Hot cakes Duquesa", 65], [3, "Hot cakes Oreosa", 65], [3, "Hot cakes Fresita", 65], [3, "Hot cakes Hawaiiana", 65], [3, "Hot cakes Pepper", 65], [3, "Hot cakes Dolfi", 65], [3, "Hot cakes Cajetosa", 65], [3, "Hot cakes Deliciosa", 65], [3, "Hot cakes Manix", 65], [3, "Hot cakes Toluqueña", 65], [3, "Hot cakes Cubana", 65], [3, "Hot cakes Personalizada (3 ing.)", 65], [3, "Ingrediente extra", 10], [4, "Café americano 12 oz", 45], [4, "Capuchino 12 oz", 45], [4, "Chocolate caliente 12 oz", 45], [4, "Té caliente 12 oz", 45], [4, "Frappé 16 oz", 50], [4, "Frappé Kinder Delice 16 oz", 60], [4, "Yellow Panther 16 oz", 60], [4, "Pink Panther 16 oz", 60], [4, "Blue Panther 16 oz", 60]];
+return{biz:'Marquesitas Gigantes',foot:'¡Gracias por tu compra!',energy:0,folio:0,n:a.length,items:a.map((x,i)=>({id:'i'+i,c:x[0],n:x[1],p:x[2]})),sales:[]}}
+function load(){try{return JSON.parse(localStorage.getItem('posMG1'))||def()}catch(e){return def()}}
+function save(){try{localStorage.setItem('posMG1',JSON.stringify(S))}catch(e){}}
 let S=load(),cart={},cat=0,lastL=null;
 const item=id=>S.items.find(i=>i.id===id),tot=()=>Object.keys(cart).reduce((a,id)=>a+cart[id]*item(id).p,0);
 
