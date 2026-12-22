@@ -130,8 +130,6 @@ openS('<h2>Etiquetas ('+u.length+')</h2>'+u.map((l,i)=>`<div class="lab"><b>${es
 function labelLines(l,i,n){const dt=new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
 let L=[['c',custName||'Cliente','',24,1],['hr'],['c',l.name,'',34,1]];if(l.ing)l.ing.split(', ').forEach(x=>L.push(['c','• '+x,'',30,1]));if(l.extras.length)l.extras.forEach(x=>L.push(['c','+ '+x+' (extra)','',30,1]));
 L.push(['sp',6],['c',(i+1)+' de '+n+'  '+dt,'',18],['c','Gracias por tu compra, disfrútala al máximo','',18]);return L}
-let L=[['c',custName||'Cliente','',30,1],['hr'],['c',l.name,'',26,1]];if(l.ing)L.push(['c',l.ing,'',22]);if(l.extras.length)L.push(['c','Extra: '+l.extras.join(', '),'',22]);
-L.push(['sp',6],['c',(i+1)+' de '+n+'  '+dt,'',20],['c','Gracias por tu compra','',22],['c','disfrútala al máximo','',22]);return L}
 async function printLabels(){try{openS('<h2>Imprimiendo etiquetas…</h2><p>No cierres la página.</p>');const u=units();for(let i=0;i<u.length;i++)await P.print(raster(ticket(labelLines(u[i],i,u.length))));finish(true)}
 catch(e){log('ERROR '+e.message);openS('<h2>No se pudo imprimir</h2><p>'+esc(e.message)+'</p><button class="p w" onclick="printLabels()">Reintentar</button>')}}
 function finish(printed){const s={id:++S.folio,t:Date.now(),cust:custName,items:JSON.parse(JSON.stringify(cart)),total:total(),paid:paidAmt};S.sales.push(s);save();const ch=paidAmt-s.total;cart=[];draw();
