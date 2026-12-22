@@ -1,61 +1,40 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marquesitas Gigantes</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Marquesitas Gigantes</title>
 <style>
-:root{--bg:#faf8f3;--fg:#1d1d1b;--cd:#fff;--bd:#ddd8cb;--ac:#c2410c;--ao:#fff;--mu:#6b6a63;--ok:#15803d;--er:#b91c1c}
-@media(prefers-color-scheme:dark){:root{--bg:#171715;--fg:#f1efe8;--cd:#242421;--bd:#3a3935;--ac:#fb923c;--ao:#1a1a18;--mu:#a5a39a;--ok:#4ade80;--er:#f87171;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.3 system-ui,sans-serif;padding-bottom:90px}
-header{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;position:sticky;top:0;background:var(--bg);z-index:5}
-header b{flex:1;font-size:19px}
-button,input,select{font:inherit}
-button{border:0;border-radius:10px;padding:12px;background:var(--ac);color:var(--ao);font-weight:600;width:100%;margin-top:8px}
-button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
-header button{width:auto;margin:0;padding:9px 12px;font-size:14px}
-input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--fg)}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
-#tabs button{width:auto;margin:0;white-space:nowrap;background:var(--cd);color:var(--fg);border:1px solid var(--bd)}
-#tabs button.on{background:var(--ac);color:var(--ao)}
-#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
-#grid button{position:relative;margin:0;min-height:84px;background:var(--cd);color:var(--fg);border:1px solid var(--bd);display:flex;flex-direction:column;justify-content:space-between;text-align:left}
-#grid b{color:var(--ac)}
-#grid i{position:absolute;top:6px;right:8px;background:var(--ac);color:var(--ao);border-radius:20px;padding:1px 9px;font-style:normal}
-footer{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd);display:flex;gap:8px}
-footer button{margin:0}
-#sh{position:fixed;inset:0;background:#0008;z-index:9;display:flex;align-items:flex-end}
-#sh[hidden]{display:none}
-.box{background:var(--bg);width:100%;max-height:92vh;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0}
-h2{margin:0 0 8px;font-size:19px}
-label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
-.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd)}
-.r>span:first-child{flex:1}
-.q button{width:34px;padding:4px;margin:0 6px;display:inline-block}
-.big{font-size:20px;font-weight:700}
-.quick{display:flex;gap:6px}.quick button{margin-top:6px}
-.e{display:grid;grid-template-columns:1fr 70px;gap:6px;margin-bottom:10px}
-.e select{grid-column:1}.e button{grid-column:2;margin:0;padding:8px}
-pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0d0d0c;color:#d7f5d0;padding:10px;border-radius:8px;max-height:45vh;overflow:auto}
+:root{--bg:#111;--fg:#fff;--cd:#1d1d1d;--bd:#444;--ac:#e11d2e;--mu:#bbb}
+body.crema{--bg:#faf3e3;--fg:#241a12;--cd:#fff;--bd:#ddd0b8;--ac:#c2410c;--mu:#776}
+body.naranja{--ac:#f97316}body.morado{--ac:#9333ea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.3 system-ui,sans-serif;padding-bottom:96px}
+header{display:flex;gap:8px;align-items:center;padding:12px;position:sticky;top:0;background:var(--bg);z-index:5}header b{flex:1;font-size:19px}
+button{border:1px solid var(--bd);border-radius:12px;padding:13px;background:var(--cd);color:var(--fg);font:inherit;font-weight:600}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}header button{padding:9px 11px;font-size:14px}
+main{padding:0 12px}h2{margin:14px 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid button{min-height:86px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.grid small{color:var(--mu);font-weight:400}.grid .pr{color:var(--ac);font-weight:800}.on{outline:3px solid var(--ac)}
+footer{position:fixed;left:0;right:0;bottom:0;padding:10px 12px;background:var(--bg);border-top:1px solid var(--bd)}footer button{width:100%}
+#sh{position:fixed;inset:0;background:#000a;z-index:9;display:flex;align-items:flex-end}#sh[hidden]{display:none}
+.box{background:var(--bg);width:100%;max-height:94vh;overflow:auto;padding:16px 14px 24px;border-radius:16px 16px 0 0}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.r>span:first-child{flex:1}
+.q button{width:36px;padding:5px;margin:0 4px}input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--fg);font:inherit;margin:5px 0}
+.w{width:100%;margin-top:9px}.lab{background:#fff;color:#000;border-radius:10px;padding:14px;margin:10px 0;text-align:center}.lab b{font-size:21px}
+pre{white-space:pre-wrap;font-size:12px;background:#000;color:#cfe8c8;padding:10px;border-radius:8px;max-height:40vh;overflow:auto}
 </style></head><body>
-<header><b id="biz"></b><button id="pb" class="s">🖨️ Conectar</button><button id="mb" class="s">☰</button></header>
-<nav id="tabs"></nav><main id="grid"></main>
-<footer><button id="cb">Cuenta: $0</button></footer>
+<header><b>Marquesitas Gigantes</b><button id="pb">🖨️ Conectar</button><button id="mb">☰</button></header>
+<main id="app"></main><footer><button id="cb" class="p">Previsualizar cuenta: $0</button></footer>
 <div id="sh" hidden></div>
 <script>
 const SVC='0000ffe6-0000-1000-8000-00805f9b34fb',WRU='0000ffe1-0000-1000-8000-00805f9b34fb',NTU='0000ffe2-0000-1000-8000-00805f9b34fb';
-const CATS=['Marquesitas','Waffles','Crepas','Hot cakes','Bebidas'];
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const m=x=>'$'+(Math.round(x*100)/100);
-const LG=[];function log(t){LG.push(new Date().toLocaleTimeString()+' '+t);if(LG.length>200)LG.shift()}
-function def(){const a=[[0, "Marquesita Clásica", 65], [0, "Marquesita Quesabrosa", 65], [0, "Marquesita Pandix", 65], [0, "Marquesita Dulcita", 65], [0, "Marquesita Salada", 65], [0, "Marquesita Jaque", 65], [0, "Marquesita Zarzita", 65], [0, "Marquesita Duquesa", 65], [0, "Marquesita Oreosa", 65], [0, "Marquesita Fresita", 65], [0, "Marquesita Hawaiiana", 65], [0, "Marquesita Pepper", 65], [0, "Marquesita Dolfi", 65], [0, "Marquesita Cajetosa", 65], [0, "Marquesita Deliciosa", 65], [0, "Marquesita Manix", 65], [0, "Marquesita Toluqueña", 65], [0, "Marquesita Cubana", 65], [0, "Marquesita Personalizada (3 ing.)", 65], [0, "Ingrediente extra", 10], [1, "Waffle Clásica", 65], [1, "Waffle Quesabrosa", 65], [1, "Waffle Pandix", 65], [1, "Waffle Dulcita", 65], [1, "Waffle Salada", 65], [1, "Waffle Jaque", 65], [1, "Waffle Zarzita", 65], [1, "Waffle Duquesa", 65], [1, "Waffle Oreosa", 65], [1, "Waffle Fresita", 65], [1, "Waffle Hawaiiana", 65], [1, "Waffle Pepper", 65], [1, "Waffle Dolfi", 65], [1, "Waffle Cajetosa", 65], [1, "Waffle Deliciosa", 65], [1, "Waffle Manix", 65], [1, "Waffle Toluqueña", 65], [1, "Waffle Cubana", 65], [1, "Waffle Personalizada (3 ing.)", 65], [1, "Ingrediente extra", 10], [2, "Crepa Clásica", 65], [2, "Crepa Quesabrosa", 65], [2, "Crepa Pandix", 65], [2, "Crepa Dulcita", 65], [2, "Crepa Salada", 65], [2, "Crepa Jaque", 65], [2, "Crepa Zarzita", 65], [2, "Crepa Duquesa", 65], [2, "Crepa Oreosa", 65], [2, "Crepa Fresita", 65], [2, "Crepa Hawaiiana", 65], [2, "Crepa Pepper", 65], [2, "Crepa Dolfi", 65], [2, "Crepa Cajetosa", 65], [2, "Crepa Deliciosa", 65], [2, "Crepa Manix", 65], [2, "Crepa Toluqueña", 65], [2, "Crepa Cubana", 65], [2, "Crepa Personalizada (3 ing.)", 65], [2, "Ingrediente extra", 10], [3, "Hot cakes Clásica", 65], [3, "Hot cakes Quesabrosa", 65], [3, "Hot cakes Pandix", 65], [3, "Hot cakes Dulcita", 65], [3, "Hot cakes Salada", 65], [3, "Hot cakes Jaque", 65], [3, "Hot cakes Zarzita", 65], [3, "Hot cakes Duquesa", 65], [3, "Hot cakes Oreosa", 65], [3, "Hot cakes Fresita", 65], [3, "Hot cakes Hawaiiana", 65], [3, "Hot cakes Pepper", 65], [3, "Hot cakes Dolfi", 65], [3, "Hot cakes Cajetosa", 65], [3, "Hot cakes Deliciosa", 65], [3, "Hot cakes Manix", 65], [3, "Hot cakes Toluqueña", 65], [3, "Hot cakes Cubana", 65], [3, "Hot cakes Personalizada (3 ing.)", 65], [3, "Ingrediente extra", 10], [4, "Café americano 12 oz", 45], [4, "Capuchino 12 oz", 45], [4, "Chocolate caliente 12 oz", 45], [4, "Té caliente 12 oz", 45], [4, "Frappé 16 oz", 50], [4, "Frappé Kinder Delice 16 oz", 60], [4, "Yellow Panther 16 oz", 60], [4, "Pink Panther 16 oz", 60], [4, "Blue Panther 16 oz", 60]];
-return{biz:'Marquesitas Gigantes',foot:'¡Gracias por tu compra!',energy:0,folio:0,n:a.length,items:a.map((x,i)=>({id:'i'+i,c:x[0],n:x[1],p:x[2]})),sales:[]}}
-function load(){try{return JSON.parse(localStorage.getItem('posMG1'))||def()}catch(e){return def()}}
-function save(){try{localStorage.setItem('posMG1',JSON.stringify(S))}catch(e){}}
-let S=load(),cart={},cat=0,lastL=null;
-const item=id=>S.items.find(i=>i.id===id),tot=()=>Object.keys(cart).reduce((a,id)=>a+cart[id]*item(id).p,0);
-
-/* ---------- Impresora LX-D0x ---------- */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),m=x=>'$'+x;
+const LG=[];function log(t){LG.push(new Date().toLocaleTimeString()+' '+t)}
+const PRESETS=[["Clásica", "Queso de bola, Lechera, Cajeta"], ["Quesabrosa", "Queso de bola, Queso manchego, Queso crema"], ["Pandix", "Nutella, Oreo, Crema batida"], ["Dulcita", "Cajeta, Lechera, Nuez"], ["Salada", "Jamón, Queso manchego, Queso de bola"], ["Jaque", "Jamón, Queso de bola, Queso crema"], ["Zarzita", "Mermelada de zarzamora, Queso crema, Fresa"], ["Duquesa", "Nutella, Fresa, Crema batida"], ["Oreosa", "Nutella, Oreo, Lechera"], ["Fresita", "Fresa, Lechera, Crema batida"], ["Hawaiiana", "Jamón, Queso manchego, Coco"], ["Pepper", "Jamón, Queso manchego, Queso crema"], ["Dolfi", "Chocolate, Plátano, Nuez"], ["Cajetosa", "Cajeta, Nuez, Coco"], ["Deliciosa", "Nutella, Plátano, Nuez"], ["Manix", "Chocolate, Cajeta, Nuez"], ["Toluqueña", "Jamón, Queso de bola, Mermelada de zarzamora"], ["Cubana", "Plátano, Cajeta, Nuez"]];
+const INGS={'Frutas':['Fresa','Plátano','Durazno','Piña','Mango'],'Untables':['Nutella','Cajeta','Lechera','Chocolate','Mermelada de zarzamora','Queso crema','Crema batida'],'Salados':['Jamón','Queso de bola','Queso manchego'],'Toppings':['Oreo','Nuez','Coco',"Hershey's",'Chispas de chocolate']};
+function def(){let items=[],id=1;for(const cat of['Marquesitas','Waffles','Crepas','Hot cakes'])for(const[n,i]of PRESETS)items.push({id:id++,cat,name:n,ing:i,price:65});
+const drinks=[['Calientes',"Capuchino 12 oz",45],['Calientes',"Capuchino Hershey's 12 oz",45],['Calientes','Chocolate caliente 12 oz',45],['Frappés','Frappé Chocolate 16 oz',50],['Frappés','Frappé Fresa 16 oz',50],['Frappés','Frappé Durazno 16 oz',50],['Frappés','Frappé Rompope 16 oz',50],["Frappés","Frappé Hershey's 16 oz",50],['Frappés','Frappuccino 16 oz',50],['VIP','Yellow Panther 16 oz',60],['VIP','Pink Panther 16 oz',60],['VIP','Blue Panther 16 oz',60],['VIP','Frappé Kinder Delice 16 oz',60]];
+for(const[sub,n,p]of drinks)items.push({id:id++,cat:'Bebidas',sub,name:n,ing:'',price:p});
+return{theme:'rojo',energy:0,folio:0,items,sales:[],customPrice:65,extraPrice:10}}
+function load(){try{return JSON.parse(localStorage.getItem('posMGfinal'))||def()}catch(e){return def()}}
+function save(){try{localStorage.setItem('posMGfinal',JSON.stringify(S))}catch(e){}}
+let S=load(),cart=[],base=null,mode=null,selIngs=[];
+const total=()=>cart.reduce((a,l)=>a+l.qty*l.price,0);
 const crc=b=>{let c=0;for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return c};
 const fr=(cmd,pl=[],n=12)=>{const a=new Uint8Array(Math.max(n,2+pl.length));a[0]=0x5A;a[1]=cmd;a.set(pl,2);return a};
 const P={dev:null,wc:null,q:[],ok:false,st:null,
@@ -114,46 +93,62 @@ c.height=(Math.ceil((y+48)/2))*2;x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x
 for(const o of ops){if(o[0]==='hr'){x.setLineDash([6,4]);x.beginPath();x.moveTo(8,o[1]);x.lineTo(W-8,o[1]);x.stroke();continue}
 font(o[3],o[4]);x.textAlign=o[0]==='c'?'center':o[0]==='r'?'right':'left';x.fillText(o[1],o[0]==='c'?W/2:o[0]==='r'?W-8:8,o[2])}
 return c}
-const fdt=t=>new Date(t).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
-const head=(sub)=>[['c',S.biz,'',30,1],['c',sub,'',22],['sp',4],['hr']];
-function saleLines(s){return[...head(fdt(s.t)+'  #'+s.id),...s.items.map(i=>['lr',i.q+' x '+i.n,m(i.q*i.p)]),['hr'],['lr','TOTAL',m(s.total),28,1],['lr','Recibido',m(s.paid)],['lr','Cambio',m(s.paid-s.total)],['sp',10],['c',S.foot,'',22]]}
-function corteData(){const td=new Date().toDateString(),v=S.sales.filter(s=>new Date(s.t).toDateString()===td),a={};
-v.forEach(s=>s.items.forEach(i=>{a[i.n]=a[i.n]||{q:0,t:0};a[i.n].q+=i.q;a[i.n].t+=i.q*i.p}));return{v,a,tot:v.reduce((x,s)=>x+s.total,0)}}
-function corteLines(){const d=corteData();return[...head('CORTE DEL DÍA '+new Date().toLocaleDateString('es-MX')),...Object.keys(d.a).map(n=>['lr',d.a[n].q+' x '+n,m(d.a[n].t)]),['hr'],['lr','Ventas',String(d.v.length)],['lr','TOTAL',m(d.tot),28,1]]}
 
-/* ---------- Interfaz ---------- */
-const sh=$('#sh');
-function openS(h){sh.innerHTML='<div class="box">'+h+'<button class="s" onclick="closeS()">Cerrar</button></div>';sh.hidden=false}
+function ui(){$('#pb').textContent=P.ok?'🖨️ '+(P.st?P.st.bat+'%':'listo'):'🖨️ Conectar'}
+function draw(){document.body.className=S.theme==='rojo'?'':S.theme;
+let h='<h2>1. Elige</h2><div class="grid">'+['Marquesitas','Crepas','Waffles','Hot cakes','Bebidas'].map(c=>`<button class="${base===c?'on':''}" onclick="pickBase('${c}')"><span>${c}</span></button>`).join('')+'</div>';
+if(base&&base!=='Bebidas'){h+='<h2>2. ¿Cómo la quieres?</h2><div class="grid"><button class="'+(mode==='pre'?'on':'')+'" onclick="mode=\'pre\';draw()">Preestablecidas</button><button class="'+(mode==='cus'?'on':'')+'" onclick="mode=\'cus\';selIngs=[];draw()">Personalizada</button></div>';
+if(mode==='pre')h+='<div class="grid" style="margin-top:9px">'+S.items.filter(i=>i.cat===base).map(i=>`<button onclick="addPreset(${i.id})"><span>${esc(i.name)}</span><small>${esc(i.ing)}</small><span class="pr">${m(i.price)}</span></button>`).join('')+'</div>';
+if(mode==='cus'){h+='<p>Elige 3 ingredientes incluidos. Del cuarto en adelante, +'+m(S.extraPrice)+' cada uno.</p>';
+for(const g in INGS)h+='<h2>'+g+'</h2><div class="grid">'+INGS[g].map(n=>`<button class="${selIngs.includes(n)?'on':''}" onclick="togIng('${n.replace(/'/g,"\\'")}')">${n}</button>`).join('')+'</div>';
+const pr=S.customPrice+Math.max(0,selIngs.length-3)*S.extraPrice;
+h+='<button class="p w" onclick="addCustom()">Agregar personalizada ('+selIngs.length+' ing.) '+m(pr)+'</button>'}}
+if(base==='Bebidas'){h+='<h2>2. Bebidas</h2><div class="grid">'+['Calientes','Frappés','VIP'].map(s=>`<button class="${mode===s?'on':''}" onclick="mode='${s}';draw()">${s}</button>`).join('')+'</div>';
+if(mode)h+='<div class="grid" style="margin-top:9px">'+S.items.filter(i=>i.cat==='Bebidas'&&i.sub===mode).map(i=>`<button onclick="addPreset(${i.id})"><span>${esc(i.name)}</span><span class="pr">${m(i.price)}</span></button>`).join('')+'</div>'}
+$('#app').innerHTML=h;const n=cart.reduce((a,l)=>a+l.qty,0);$('#cb').textContent='Previsualizar cuenta: '+m(total())+(n?' ('+n+')':'');ui()}
+function pickBase(c){base=c;mode=null;selIngs=[];draw()}
+function singular(c){return c==='Marquesitas'?'Marquesita':c==='Waffles'?'Waffle':c==='Crepas'?'Crepa':'Hot cakes'}
+function addLine(name,ing,price){const f=cart.find(l=>l.name===name&&l.ing===ing&&l.price===price);if(f)f.qty++;else cart.push({name,ing,price,qty:1,extras:[]});draw()}
+function addPreset(id){const i=S.items.find(x=>x.id===id);addLine(i.cat==='Bebidas'?i.name:singular(i.cat)+' '+i.name,i.ing,i.price)}
+function togIng(n){if(selIngs.includes(n))selIngs=selIngs.filter(x=>x!==n);else{if(selIngs.length>=3&&!confirm('Ya van 3 ingredientes incluidos. ¿Agregar '+n+' como extra por +'+m(S.extraPrice)+'?'))return;selIngs.push(n)}draw()}
+function addCustom(){if(!selIngs.length){alert('Elige al menos un ingrediente');return}addLine(singular(base),selIngs.join(', '),S.customPrice+Math.max(0,selIngs.length-3)*S.extraPrice);selIngs=[];draw()}
+const sh=$('#sh');function openS(h){sh.innerHTML='<div class="box">'+h+'<button class="w" onclick="closeS()">Cerrar</button></div>';sh.hidden=false}
 function closeS(){sh.hidden=true}
-function ui(){$('#pb').textContent=P.ok?'🖨️ '+(P.st?P.st.bat+'%':'listo')+(P.st&&P.st.nopaper?' ⚠️ sin papel':''):'🖨️ Conectar';$('#pb').style.color=P.ok?'var(--ok)':''}
-function draw(){$('#biz').textContent=S.biz;
-$('#tabs').innerHTML=CATS.map((c,i)=>`<button class="${i==cat?'on':''}" onclick="cat=${i};draw()">${c}</button>`).join('');
-$('#grid').innerHTML=S.items.filter(x=>x.c==cat).map(x=>`<button onclick="add('${x.id}')"><span>${esc(x.n)}</span><b>${m(x.p)}</b>${cart[x.id]?'<i>'+cart[x.id]+'</i>':''}</button>`).join('');
-const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cb').textContent='Cuenta: '+m(tot())+(n?' ('+n+')':'')}
-function add(id){cart[id]=(cart[id]||0)+1;draw()}
-function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw();openS(cartH())}
-function cartH(){const ids=Object.keys(cart);if(!ids.length)return'<h2>Cuenta</h2><p>Está vacía.</p>';
-return'<h2>Cuenta</h2>'+ids.map(id=>{const it=item(id);return`<div class="r"><span>${esc(it.n)}</span><span class="q"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button></span><b>${m(it.p*cart[id])}</b></div>`}).join('')+
-`<div class="r big"><span>Total</span><b>${m(tot())}</b></div><label>Recibido</label><input id="rec" type="number" inputmode="decimal" oninput="amt()"><div class="quick">${[50,100,200,500].map(v=>`<button class="s" onclick="setRec(${v})">${v}</button>`).join('')}<button class="s" onclick="setRec(${tot()})">Exacto</button></div><div id="chn" class="r big"></div>
-<button onclick="pay(true)">Cobrar e imprimir</button><button class="s" onclick="pay(false)">Cobrar sin imprimir</button><button class="s" onclick="cart={};draw();closeS()">Vaciar cuenta</button>`}
-function setRec(v){$('#rec').value=v;amt()}
-function amt(){const r=+$('#rec').value||0,t=tot();$('#chn').innerHTML=r?`<span>${r>=t?'Cambio':'Falta'}</span><b>${m(Math.abs(r-t))}</b>`:''}
-async function pay(pr){const t=tot();if(!t)return;const r=+$('#rec').value||t;if(r<t){alert('El monto recibido es menor al total');return}
-const s={id:++S.folio,t:Date.now(),items:Object.keys(cart).map(id=>({n:item(id).n,q:cart[id],p:item(id).p})),total:t,paid:r};
-S.sales.push(s);save();cart={};draw();
-const done=`<h2>Venta #${s.id} lista ✅</h2><div class="r big"><span>Cambio</span><b>${m(r-t)}</b></div>`;
-if(pr)await doPrint(saleLines(s),done);else openS(done)}
-async function doPrint(L,done){lastL=[L,done];try{openS('<h2>Imprimiendo…</h2><p>No cierres la página.</p>');await P.print(raster(ticket(L)));openS(done||'<h2>Listo ✅</h2>')}
-catch(e){log('ERROR: '+e.name+' '+e.message);openS('<h2>No se pudo imprimir</h2><p>'+esc(e.message)+'</p><button onclick="doPrint(...lastL)">Reintentar</button>'+(done||''))}}
-function moreH(){return'<h2>Menú</h2><button class="s" onclick="openS(corteH())">Corte del día</button><button class="s" onclick="openS(editH())">Ajustes y precios</button><button class="s" onclick="doPrint([...head(\'PRUEBA DE IMPRESIÓN\'),[\'lr\',\'2 x Marquesita\',\'$90\'],[\'lr\',\'TOTAL\',\'$90\',28,1],[\'sp\',8],[\'c\',\'Todo funciona 👍\']])">Imprimir prueba</button><button class="s" onclick="openS(logH())">Registro (diagnóstico)</button>'}
-function corteH(){const d=corteData();return'<h2>Corte del día</h2>'+Object.keys(d.a).map(n=>`<div class="r"><span>${d.a[n].q} x ${esc(n)}</span><b>${m(d.a[n].t)}</b></div>`).join('')+`<div class="r big"><span>${d.v.length} ventas</span><b>${m(d.tot)}</b></div><button onclick="doPrint(corteLines())">Imprimir corte</button><button class="s" onclick="if(confirm('¿Borrar las ventas de hoy?')){const td=new Date().toDateString();S.sales=S.sales.filter(s=>new Date(s.t).toDateString()!==td);save();openS(corteH())}">Borrar ventas de hoy</button>`}
-function editH(){return'<h2>Ajustes</h2><label>Nombre del negocio</label><input value="'+esc(S.biz)+'" onchange="S.biz=this.value;save();draw()"><label>Leyenda al final del ticket</label><input value="'+esc(S.foot)+'" onchange="S.foot=this.value;save()"><label>Intensidad de impresión</label><select onchange="S.energy=+this.value;save()">'+[0,1,2,3,4,5,6].map(v=>`<option value="${v}" ${S.energy==v?'selected':''}>${v||'Predeterminada'}</option>`).join('')+'</select><h2 style="margin-top:16px">Productos y precios</h2>'+
-S.items.map(i=>`<div class="e"><input value="${esc(i.n)}" onchange="ed('${i.id}','n',this.value)"><input type="number" inputmode="decimal" value="${i.p}" onchange="ed('${i.id}','p',+this.value)"><select onchange="ed('${i.id}','c',+this.value)">${CATS.map((c,k)=>`<option value="${k}" ${i.c==k?'selected':''}>${c}</option>`).join('')}</select><button class="s" onclick="del('${i.id}')">Borrar</button></div>`).join('')+'<button onclick="addI()">+ Agregar producto</button>'}
-function ed(id,k,v){item(id)[k]=v;save();draw()}
-function del(id){S.items=S.items.filter(i=>i.id!==id);delete cart[id];save();draw();openS(editH())}
-function addI(){S.items.push({id:'i'+(++S.n),n:'Nuevo producto',p:0,c:cat});save();draw();openS(editH())}
-function logH(){return'<h2>Registro</h2><pre>'+esc(LG.join('\n')||'(vacío)')+'</pre><button class="s" onclick="navigator.clipboard.writeText(LG.join(\'\\n\')).then(()=>alert(\'Copiado\'))">Copiar registro</button>'}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);draw();openS(cartH())}
+function delLine(i){cart.splice(i,1);draw();openS(cartH())}
+function extra(i){let all=Object.values(INGS).flat();openS('<h2>Ingrediente extra +'+m(S.extraPrice)+'</h2><div class="grid">'+all.map(n=>`<button onclick="addExtra(${i},'${n.replace(/'/g,"\\'")}')">${n}</button>`).join('')+'</div>')}
+function addExtra(i,n){cart[i].extras.push(n);cart[i].price+=S.extraPrice;draw();openS(cartH())}
+function cartH(){if(!cart.length)return'<h2>Cuenta</h2><p>Está vacía.</p>';
+return'<h2>Previsualizar cuenta</h2>'+cart.map((l,i)=>`<div class="r"><span><b>${esc(l.name)}</b>${l.ing?'<br><small>'+esc(l.ing)+'</small>':''}${l.extras.length?'<br><small>Extra: '+esc(l.extras.join(', '))+'</small>':''}<br><button onclick="extra(${i})">+ Extra ${m(S.extraPrice)}</button> <button onclick="delLine(${i})">Borrar</button></span><span class="q"><button onclick="chg(${i},-1)">−</button>${l.qty}<button onclick="chg(${i},1)">+</button></span><b>${m(l.qty*l.price)}</b></div>`).join('')+
+`<div class="r"><span><b>Total</b></span><b>${m(total())}</b></div><label>Nombre del cliente</label><input id="cust" placeholder="¿A nombre de quién?"><label>Recibido</label><input id="rec" type="number" inputmode="decimal" oninput="amt()"><div id="chn" class="r"></div><button class="p w" onclick="labelsH()">Ver etiquetas</button><button class="w" onclick="if(confirm('¿Vaciar cuenta?')){cart=[];draw();closeS()}">Vaciar cuenta</button>`}
+function amt(){const r=+$('#rec').value||0,t=total();$('#chn').innerHTML=r?'<span>'+(r>=t?'Cambio':'Falta')+'</span><b>'+m(Math.abs(r-t))+'</b>':''}
+let custName='',paidAmt=0;
+function units(){let u=[];cart.forEach(l=>{for(let k=0;k<l.qty;k++)u.push(l)});return u}
+function labelsH(){custName=$('#cust').value.trim();paidAmt=+$('#rec').value||total();if(paidAmt<total()){alert('El monto recibido es menor al total');return}
+const u=units(),dt=new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
+openS('<h2>Etiquetas ('+u.length+')</h2>'+u.map((l,i)=>`<div class="lab"><b>${esc(custName||'Cliente')}</b><br>${esc(l.name)}${l.ing?'<br>'+esc(l.ing):''}${l.extras.length?'<br>Extra: '+esc(l.extras.join(', ')):''}<br>${i+1} de ${u.length} · ${dt}<br>Gracias por tu compra, disfrútala al máximo</div>`).join('')+'<button class="p w" onclick="printLabels()">🖨️ Imprimir etiquetas</button><button class="w" onclick="finish(false)">Cobrar sin imprimir</button>')}
+function labelLines(l,i,n){const dt=new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
+let L=[['c',custName||'Cliente','',30,1],['hr'],['c',l.name,'',26,1]];if(l.ing)L.push(['c',l.ing,'',22]);if(l.extras.length)L.push(['c','Extra: '+l.extras.join(', '),'',22]);
+L.push(['sp',6],['c',(i+1)+' de '+n+'  '+dt,'',20],['c','Gracias por tu compra','',22],['c','disfrútala al máximo','',22]);return L}
+async function printLabels(){try{openS('<h2>Imprimiendo etiquetas…</h2><p>No cierres la página.</p>');const u=units();for(let i=0;i<u.length;i++)await P.print(raster(ticket(labelLines(u[i],i,u.length))));finish(true)}
+catch(e){log('ERROR '+e.message);openS('<h2>No se pudo imprimir</h2><p>'+esc(e.message)+'</p><button class="p w" onclick="printLabels()">Reintentar</button>')}}
+function finish(printed){const s={id:++S.folio,t:Date.now(),cust:custName,items:JSON.parse(JSON.stringify(cart)),total:total(),paid:paidAmt};S.sales.push(s);save();const ch=paidAmt-s.total;cart=[];draw();
+openS('<h2>Venta #'+s.id+' lista ✅</h2><div class="r"><span>Cambio</span><b>'+m(ch)+'</b></div>')}
+function corteH(){const td=new Date().toDateString(),v=S.sales.filter(s=>new Date(s.t).toDateString()===td),a={};
+v.forEach(s=>s.items.forEach(i=>{a[i.name]=(a[i.name]||0)+i.qty}));
+return'<h2>Reporte del día</h2>'+Object.keys(a).map(n=>`<div class="r"><span>${a[n]} x ${esc(n)}</span></div>`).join('')+`<div class="r"><span>${v.length} ventas</span><b>${m(v.reduce((x,s)=>x+s.total,0))}</b></div><p>Historial guardado: ${S.sales.length} ventas en total.</p><button class="w" onclick="backup()">Respaldo del historial</button>`}
+function backup(){const b=new Blob([JSON.stringify(S.sales,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='historial-marquesitas.json';a.click()}
+function editH(){return'<h2>Ajustes</h2><label>Tema</label><select onchange="S.theme=this.value;save();draw()">'+[['rojo','Negro / Rojo'],['naranja','Negro / Naranja'],['morado','Negro / Morado'],['crema','Claro crema']].map(t=>`<option value="${t[0]}" ${S.theme===t[0]?'selected':''}>${t[1]}</option>`).join('')+'</select>'+
+'<label>Precio personalizada</label><input type="number" value="'+S.customPrice+'" onchange="S.customPrice=+this.value;save()">'+
+'<label>Precio ingrediente extra</label><input type="number" value="'+S.extraPrice+'" onchange="S.extraPrice=+this.value;save()">'+
+'<h2>Productos</h2>'+S.items.map(i=>`<div class="r"><span>${esc(i.cat)}${i.sub?' · '+esc(i.sub):''}<input value="${esc(i.name)}" onchange="ed(${i.id},'name',this.value)"><input value="${esc(i.ing)}" placeholder="Ingredientes" onchange="ed(${i.id},'ing',this.value)"></span><span><input type="number" style="width:80px" value="${i.price}" onchange="ed(${i.id},'price',+this.value)"><button onclick="delI(${i.id})">Borrar</button></span></div>`).join('')+
+'<button class="p w" onclick="addI()">+ Agregar producto</button>'}
+function ed(id,k,v){S.items.find(i=>i.id===id)[k]=v;save();draw()}
+function delI(id){S.items=S.items.filter(i=>i.id!==id);save();draw();openS(editH())}
+function addI(){S.items.push({id:Date.now(),cat:base&&base!=='Bebidas'?base:'Marquesitas',sub:base==='Bebidas'?(mode||'VIP'):undefined,name:'Nuevo producto',ing:'',price:65});save();draw();openS(editH())}
+function moreH(){return'<h2>Menú</h2><button class="w" onclick="openS(corteH())">Reporte del día</button><button class="w" onclick="openS(editH())">Ajustes y precios</button><button class="w" onclick="testPrint()">Imprimir prueba</button><button class="w" onclick="openS(\'<h2>Registro</h2><pre>\'+esc(LG.join(\'\\n\')||\'(vacío)\')+\'</pre>\')">Registro (diagnóstico)</button>'}
+async function testPrint(){try{openS('<h2>Imprimiendo…</h2>');await P.print(raster(ticket([['c','Marquesitas Gigantes','',30,1],['hr'],['c','PRUEBA DE ETIQUETA','',26,1],['c','Todo funciona','',22]])));openS('<h2>Listo ✅</h2>')}catch(e){openS('<h2>No se pudo imprimir</h2><p>'+esc(e.message)+'</p>')}}
 $('#cb').onclick=()=>openS(cartH());$('#mb').onclick=()=>openS(moreH());
-$('#pb').onclick=async()=>{if(!navigator.bluetooth){alert('Abre esta página en Chrome de Android');return}try{await P.connect()}catch(e){log('ERROR: '+e.name+' '+e.message);if(e.name!=='NotFoundError')alert('No se pudo conectar: '+e.message)}}
-log('Navegador: '+navigator.userAgent);draw();ui();
+$('#pb').onclick=async()=>{if(!navigator.bluetooth){alert('Abre esta página en Chrome de Android');return}try{await P.connect()}catch(e){log('ERROR '+e.message);if(e.name!=='NotFoundError')alert('No se pudo conectar: '+e.message)}};
+draw();
 </script></body></html>
