@@ -55,12 +55,13 @@ select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);back
 
 <script>
 const OPT=['000018f0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb','0000ae30-0000-1000-8000-00805f9b34fb','0000fff0-0000-1000-8000-00805f9b34fb','0000ffb0-0000-1000-8000-00805f9b34fb','0000ff80-0000-1000-8000-00805f9b34fb','0000fd00-0000-1000-8000-00805f9b34fb','0000ffc0-0000-1000-8000-00805f9b34fb','0000ffd0-0000-1000-8000-00805f9b34fb','0000ff10-0000-1000-8000-00805f9b34fb','0000ff20-0000-1000-8000-00805f9b34fb','0000fe00-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','6e400001-b5a3-f393-b0a9-e50e24dcca9e','0000a002-0000-1000-8000-00805f9b34fb','0000a001-0000-1000-8000-00805f9b34fb','battery_service','device_information'];
+for(const [a,b] of [[0xFF00,0xFFFF],[0xAE00,0xAFFF],[0xFE00,0xFEFF],[0xA000,0xA0FF],[0x1800,0x18FF],[0xFD00,0xFDFF],[0xFC00,0xFCFF]]){for(let u=a;u<=b;u++){const id='0000'+u.toString(16).padStart(4,'0')+'-0000-1000-8000-00805f9b34fb';if(!OPT.includes(id))OPT.push(id)}}
 const $=id=>document.getElementById(id);
 const L=$('log');let dev=null,list=[];
 function log(m){L.textContent+=m+'\n';L.scrollTop=L.scrollHeight}
 function st(t,c){$('st').textContent=t;$('st').style.color=c||''}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-log('Navegador: '+navigator.userAgent);
+log('Navegador: '+navigator.userAgent);log('Versión 2: buscando en '+OPT.length+' posibles canales');
 if(!navigator.bluetooth){st('Este navegador no tiene Web Bluetooth','var(--er)');log('ERROR: abre esta página directo en Chrome de Android (no desde WhatsApp ni dentro de otra app).');$('bc').disabled=true}
 
 $('bc').onclick=async()=>{
